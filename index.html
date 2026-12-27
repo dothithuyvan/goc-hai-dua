@@ -271,7 +271,7 @@ const say=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 (async()=>{
  const slow=setTimeout(()=>say('Mạng hơi chậm, dữ liệu chưa tải xong. Bạn đợi thêm chút nhé.'),10000);
  try{db=window.claude?.use?await claude.use('db'):null}catch{db=null}
- if(!db){clearTimeout(slow);try{const o=JSON.parse(ls.get('goc-data')||'{}');COLS.forEach(c=>S[c]=o[c]||{})}catch{}say('Đang lưu riêng trên máy này, người kia chưa thấy được. Mở trang trên claude.ai và đăng nhập để dùng chung.');start();return}
+ if(!db){clearTimeout(slow);try{const o=JSON.parse(ls.get('goc-data')||'{}');COLS.forEach(c=>S[c]=o[c]||{})}catch{}start();return}
  const ok=new Set();COLS.forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)ok.add(c);if(ok.size==COLS.length&&!ready){clearTimeout(slow);say('');start()}else render()},()=>{clearTimeout(slow);ready=false;say('Mất kết nối với dữ liệu chung. Bạn tải lại trang nhé.')}));
 })();
 let dayNow=today();setInterval(()=>{if(today()!=dayNow){dayNow=today();pick='';render()}},30000);
